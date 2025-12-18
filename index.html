@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OutfitMate | Weather-based Outfit Suggestions</title>
+    <meta
+      name="description"
+      content="OutfitMate suggests what to wear based on the live weather in your city."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1 class="app-title">OutfitMate</h1>
+        <p class="app-subtitle">
+          Smart outfit ideas based on <strong>today's weather</strong>.
+        </p>
+      </header>
+
+      <section class="controls">
+        <form id="cityForm" class="city-form">
+          <label for="cityInput" class="city-label">City</label>
+          <div class="city-row">
+            <input
+              id="cityInput"
+              name="city"
+              type="text"
+              placeholder="e.g. Lagos, London, New York"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn primary-btn">Get Outfit</button>
+          </div>
+        </form>
+
+        <div class="mode-toggle" aria-label="Outfit style mode">
+          <button
+            type="button"
+            class="chip chip--active"
+            data-mode="casual"
+            id="modeCasual"
+          >
+            🌈 Casual
+          </button>
+          <button
+            type="button"
+            class="chip"
+            data-mode="formal"
+            id="modeFormal"
+          >
+            💼 Formal
+          </button>
+        </div>
+      </section>
+
+      <section class="panels">
+        <article class="panel panel--weather" aria-live="polite">
+          <h2 class="panel-title">Weather now</h2>
+          <div class="weather-main">
+            <div class="weather-icon" id="weatherIcon">⛅</div>
+            <div class="weather-meta">
+              <div class="weather-temp" id="weatherTemp">--°C</div>
+              <div class="weather-city" id="weatherCity">Enter a city</div>
+              <div class="weather-condition" id="weatherCondition">—</div>
+            </div>
+          </div>
+          <p class="weather-extra" id="weatherExtra">
+            Powered by Open‑Meteo live weather data.
+          </p>
+          <p class="status" id="statusMessage"></p>
+        </article>
+
+        <article class="panel panel--outfit">
+          <h2 class="panel-title">Your outfit</h2>
+          <div class="outfit-body">
+            <p class="outfit-mode-label" id="outfitModeLabel">
+              Mode: Casual
+            </p>
+            <p class="outfit-text" id="outfitText">
+              Search for a city to get a personalized outfit suggestion 👕👖
+            </p>
+            <ul class="outfit-list" id="outfitList"></ul>
+          </div>
+        </article>
+      </section>
+
+      <footer class="app-footer">
+        <span>Last city: <span id="lastCityLabel">None yet</span></span>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
